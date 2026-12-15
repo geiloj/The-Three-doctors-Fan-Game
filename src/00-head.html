@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Doctor Who: The Omega Paradox</title>
+<meta name="claude:search" content="A fan-made pixel-art role-playing game where the Second and Third Doctors team up against Omega in his antimatter universe, retelling The Three Doctors. Explore top-down areas, switch between the two Doctors to solve puzzles, and fight turn-based battles with timed button presses and team attacks. Plays in the browser with touch controls or a keyboard, in the style of a classic handheld RPG.">
+<style>
+html,body{margin:0;height:100%;background:#07060d;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+#c{position:absolute;left:0;top:0;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none}
+#ctl{position:absolute;inset:0;pointer-events:none;display:none}
+#ctl.on{display:block}
+.b{position:absolute;pointer-events:auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font:bold 15px/1 "Courier New",monospace;color:#f4ecd8;box-sizing:border-box;border:3px solid rgba(0,0,0,.55);box-shadow:inset 0 -4px 0 rgba(0,0,0,.35),0 2px 0 rgba(255,255,255,.08);touch-action:none;opacity:.82}
+.b.dn{transform:translateY(2px);box-shadow:inset 0 2px 0 rgba(0,0,0,.4);opacity:1}
+#bA{background:#2b3a67}
+#bB{background:#8c1c2e}
+#bA span,#bB span{font-size:1.6em}
+.sm{border-radius:14px;background:#3a3446;font-size:11px}
+#bRun.lit{background:#b8862b;color:#140f05}
+#dpad{position:absolute;pointer-events:auto;touch-action:none;opacity:.8}
+#dpad i{position:absolute;background:#2e2a38;border:3px solid rgba(0,0,0,.55);box-sizing:border-box;border-radius:6px}
+#dpad i.h{left:0;right:0;top:33%;height:34%}
+#dpad i.v{top:0;bottom:0;left:33%;width:34%}
+#dpad b{position:absolute;width:30%;height:30%;left:35%;top:35%;border-radius:50%;background:#1b1824}
+#dpad.u i.v{box-shadow:inset 0 22px 0 -10px #5b536e}
+#dpad.d i.v{box-shadow:inset 0 -22px 0 -10px #5b536e}
+#dpad.l i.h{box-shadow:inset 22px 0 0 -10px #5b536e}
+#dpad.r i.h{box-shadow:inset -22px 0 0 -10px #5b536e}
+</style>
+</head>
+<body>
+<canvas id="c" width="320" height="180"></canvas>
+<div id="ctl">
+  <div id="dpad"><i class="h"></i><i class="v"></i><b></b></div>
+  <div class="b" id="bA" data-k="a"><span>A</span></div>
+  <div class="b" id="bB" data-k="b"><span>B</span></div>
+  <div class="b sm" id="bRun" data-k="runT">RUN</div>
+  <div class="b sm" id="bSw" data-k="switch">SWAP</div>
+  <div class="b sm" id="bMenu" data-k="menu">MENU</div>
+</div>
+<script>
